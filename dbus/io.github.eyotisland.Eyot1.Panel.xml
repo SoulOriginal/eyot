@@ -1,0 +1,131 @@
+<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+ "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+<!-- SPDX-License-Identifier: MIT -->
+<!--
+  Eyot panel widget interface, major version 1.
+
+  The companion panel widget uses it to keep the island where the widget
+  sits. The host's adaptor is generated from this file with qdbusxml2cpp;
+  docs/api.md ("Panel interface") is the reference.
+
+    Bus:        session bus
+    Bus name:   io.github.eyotisland.Eyot
+    Object:     /io/github/eyotisland/Eyot/Panel
+    Interface:  io.github.eyotisland.Eyot1.Panel
+    Errors:     io.github.eyotisland.Eyot1.Error.<Name>
+
+  The object also implements org.freedesktop.DBus.Properties,
+  org.freedesktop.DBus.Introspectable and org.freedesktop.DBus.Peer.
+  Hosts that have this interface list "panel" in the features of
+  GetCapabilities.
+
+  Anchors are runtime state of the calling connection: they go when the
+  connection leaves the bus. Nothing here changes the settings.
+  Properties use only the types i, b, s and as.
+-->
+<node>
+  <interface name="io.github.eyotisland.Eyot1.Panel">
+    <annotation name="org.freedesktop.DBus.Description"
+                value="Anchors of panel widgets: while one is registered on a screen, the island sits on it."/>
+
+    <!--
+      SetAnchor: registers or moves the caller's anchor `id`. The island
+      follows the newest anchor of a screen while the setting
+      placement.followAnchor is on and the anchor is on a top edge; otherwise
+      the anchor is kept but not used. Keys of `place` (logical pixels,
+      x and y relative to the screen's top-left corner):
+        x, y, width, height   i   the widget (required; width, height >= 1)
+        edge                  s   top, bottom, left or right (required)
+        thickness             i   the panel's thickness; 0 = the widget's own
+        screen                s   the screen's (output's) name
+        screenX, screenY, screenWidth, screenHeight  i  the screen's geometry
+        floating              b   the panel floats
+        clickThrough          b   revision 2: the widget beneath takes the
+                                  clicks on the resting island and on the
+                                  clock in the middle of a compact pill
+                                  (feature "panel-click-through")
+      Numbers may also be sent as other integer types or whole doubles.
+      Unknown keys are ignored. Errors: InvalidArgument, LimitReached (4
+      anchors per connection, 16 in all), RateLimited.
+    -->
+    <method name="SetAnchor">
+      <annotation name="org.freedesktop.DBus.Description"
+                  value="Registers or moves the caller's anchor."/>
+      <annotation name="org.qtproject.QtDBus.QtTypeName.In1" value="QVariantMap"/>
+      <arg name="id" type="s" direction="in">
+        <annotation name="org.freedesktop.DBus.Description"
+                    value="The caller's own id of the widget: 1 to 64 of A-Z a-z 0-9 _ . : -"/>
+      </arg>
+      <arg name="place" type="a{sv}" direction="in">
+        <annotation name="org.freedesktop.DBus.Description"
+                    value="Where the widget is; see the keys above."/>
+      </arg>
+    </method>
+
+    <!--
+      ReleaseAnchor: removes the caller's anchor `id` (the widget was removed
+      or left the panel). Releasing an unknown id is not an error.
+    -->
+    <method name="ReleaseAnchor">
+      <annotation name="org.freedesktop.DBus.Description"
+                  value="Removes the caller's anchor."/>
+      <arg name="id" type="s" direction="in"/>
+    </method>
+
+    <!--
+      SetHidden: hides the island until it is shown again (true) or shows it
+      (false). Hidden is the pause of Eyot1 without an end: only critical
+      activities show; it survives a restart.
+    -->
+    <method name="SetHidden">
+      <annotation name="org.freedesktop.DBus.Description"
+                  value="Hides the island until shown again, or shows it."/>
+      <arg name="hidden" type="b" direction="in"/>
+    </method>
+
+    <method name="OpenSettings">
+      <annotation name="org.freedesktop.DBus.Description"
+                  value="Opens the settings window."/>
+    </method>
+
+    <!--
+      Restart: replies, then the host quits with exit status 75. The systemd
+      user unit starts it again; otherwise the caller starts it by D-Bus
+      activation once the bus name is gone.
+    -->
+    <method name="Restart">
+      <annotation name="org.freedesktop.DBus.Description"
+                  value="Quits the host so that it is started again."/>
+    </method>
+
+    <property name="RestWidth" type="i" access="read">
+      <annotation name="org.freedesktop.DBus.Description"
+                  value="Width of the island at rest (logical pixels) as placed on an anchor, else on the first screen; 0 before it is known."/>
+      <annotation name="org.freedesktop.DBus.Property.EmitsChangedSignal" value="true"/>
+    </property>
+
+    <property name="RestHeight" type="i" access="read">
+      <annotation name="org.freedesktop.DBus.Description"
+                  value="Height of the island at rest (logical pixels); 0 before it is known."/>
+      <annotation name="org.freedesktop.DBus.Property.EmitsChangedSignal" value="true"/>
+    </property>
+
+    <property name="Hidden" type="b" access="read">
+      <annotation name="org.freedesktop.DBus.Description"
+                  value="True while the island is hidden or paused (Eyot1 Paused)."/>
+      <annotation name="org.freedesktop.DBus.Property.EmitsChangedSignal" value="true"/>
+    </property>
+
+    <property name="Following" type="b" access="read">
+      <annotation name="org.freedesktop.DBus.Description"
+                  value="True while the island sits on an anchor on at least one screen."/>
+      <annotation name="org.freedesktop.DBus.Property.EmitsChangedSignal" value="true"/>
+    </property>
+
+    <property name="Anchors" type="as" access="read">
+      <annotation name="org.freedesktop.DBus.Description"
+                  value="Registered anchors as owner/id (owner = unique bus name), oldest first."/>
+      <annotation name="org.freedesktop.DBus.Property.EmitsChangedSignal" value="true"/>
+    </property>
+  </interface>
+</node>

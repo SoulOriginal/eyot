@@ -1,0 +1,348 @@
+<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+ "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+<!-- SPDX-License-Identifier: MIT -->
+<!--
+  Eyot public D-Bus interface, major version 1.
+
+  This file is the contract. The host's adaptor and the eyotctl proxy are
+  generated from it with qdbusxml2cpp; the full reference with every key,
+  limit and example is docs/api.md.
+
+    Bus:        session bus
+    Bus name:   io.github.eyotisland.Eyot
+    Object:     /io/github/eyotisland/Eyot
+    Interface:  io.github.eyotisland.Eyot1
+    Errors:     io.github.eyotisland.Eyot1.Error.<Name>
+
+  The object also implements org.freedesktop.DBus.Properties,
+  org.freedesktop.DBus.Introspectable and org.freedesktop.DBus.Peer.
+
+  Versioning: the major version is part of the interface name. Within Eyot1
+  changes are additive only (new optional keys, kinds, content types, close
+  reasons, methods, signals, properties), advertised in GetCapabilities. A
+  breaking change adds io.github.eyotisland.Eyot2 on the same object, next
+  to Eyot1.
+
+  Dictionaries (a{sv}) carry all content, so the signatures below never
+  change. Keys the host does not know are ignored. Activity keys
+  (D-Bus type, limit, default; see docs/api.md for the exact rules):
+
+    kind s             generic|media|timer|progress|call|recording|privacy|
+                       navigation|notification|status; unknown: generic;
+                       hud only through Flash
+    priority s         critical|high|normal|low; default normal
+    relevance d        tie-break inside a priority level; default 0
+    title s            at most 120 characters
+    subtitle s         at most 240 characters
+    body s             at most 1000 characters, expanded card only
+    icon s             theme icon name or absolute file path
+    image s            absolute path to a PNG, JPEG or SVG file, at most 4 MiB
+    progress d         0..1; -1 (default): no progress
+    indeterminate b    default false
+    accent s           "#rrggbb", "#aarrggbb" or "auto"; default "auto"
+    countdown x        target time, Unix milliseconds
+    countup x          start time, Unix milliseconds (not with countdown)
+    leading a{sv}      content slot {type s, value v, color s}
+    trailing a{sv}     content slot
+    minimal a{sv}      content slot
+    expanded a{sv}     {layout s, leading, trailing, center, bottom}
+    actions aa{sv}     at most 3 of {id s, label s, icon s, style s, toggled b}
+    defaultAction s    action id sent on a body click; "" opens the card
+    timeout d          seconds without Show/Update until it expires; 0 none
+    staleAfter d       seconds without Show/Update until it is stale; 0 none
+    dismissAfterEnd d  seconds the final state stays after End; default 0
+    ttl d              maximum lifetime since creation; default and cap 28800
+    bound b            remove when the owner leaves the bus
+    mergeKey s         same key from the same owner updates in place
+    sticky b           exempt from timeout and eviction (ttl still applies)
+    alert b            open the card briefly (4 s), at most once per 10 s
+    private b          compact view shows the title only
+    token s            owner token: lets other connections update and end it
+    created x          set by the host, read-only (List output)
+    updated x          set by the host, read-only (List output)
+    state s            set by the host, read-only: active|stale|ended
+
+  Errors (name suffix after io.github.eyotisland.Eyot1.Error.):
+    InvalidArgument  a key has the wrong type or an invalid value
+    UnknownActivity  no such activity (Update: or it has already ended)
+    NotOwner         the activity belongs to another owner, no valid token
+    PayloadTooLarge  the call carries more than maxPayloadBytes (16 KiB)
+    RateLimited      more than 20 calls/s (burst 40) from this connection
+    LimitReached     too many activities (32 total, 8 per owner, 16 waiting)
+    Disabled         the user has turned off activities from API clients
+-->
+<node name="/io/github/eyotisland/Eyot">
+  <interface name="io.github.eyotisland.Eyot1">
+    <annotation name="org.freedesktop.DBus.Description"
+                value="Show activities and short heads-up flashes in the Eyot island at the top of the screen."/>
+
+    <!--
+      Show: create an activity, or fully replace an existing one the caller
+      owns (upsert). Keys that are not given take their defaults; the
+      creation time is kept. An empty id makes the host generate one
+      ("a-<n>"). If mergeKey matches an activity of the same owner, that
+      activity is replaced in place and its id is returned. The id
+      namespace is shared by all clients: prefer ids with your
+      application's prefix ("myapp.build"). Ids starting with "eyot." are
+      reserved for built-in sources. Kind "hud" is not accepted here.
+      Errors: InvalidArgument, NotOwner, PayloadTooLarge, RateLimited,
+      LimitReached, Disabled.
+    -->
+    <method name="Show">
+      <annotation name="org.freedesktop.DBus.Description"
+                  value="Create an activity or fully replace an existing one with the same id. Returns the activity id."/>
+      <annotation name="org.qtproject.QtDBus.QtTypeName.In1" value="QVariantMap"/>
+      <arg name="id" type="s" direction="in">
+        <annotation name="org.freedesktop.DBus.Description"
+                    value="Activity id: 1 to 64 characters of [A-Za-z0-9._:-], or empty to let the host generate one."/>
+      </arg>
+      <arg name="activity" type="a{sv}" direction="in">
+        <annotation name="org.freedesktop.DBus.Description"
+                    value="Activity content and behaviour; see the key list in docs/api.md."/>
+      </arg>
+      <arg name="id" type="s" direction="out">
+        <annotation name="org.freedesktop.DBus.Description"
+                    value="The id of the activity: the given id, a generated one, or the id of the entry it merged into (mergeKey)."/>
+      </arg>
+    </method>
+
+    <!--
+      Update: partial merge into an existing, not yet ended activity, or a
+      transient of the caller. Only the given keys change; a key set to its
+      empty value (empty string, empty list or dictionary, progress -1,
+      countdown or countup 0) returns to its default. An update that carries
+      only "token" changes nothing and registers the caller to receive the
+      activity's signals (see docs/api.md).
+      Errors: InvalidArgument, UnknownActivity, NotOwner, PayloadTooLarge,
+      RateLimited.
+    -->
+    <method name="Update">
+      <annotation name="org.freedesktop.DBus.Description"
+                  value="Change some keys of an existing activity; keys that are not given keep their values."/>
+      <annotation name="org.qtproject.QtDBus.QtTypeName.In1" value="QVariantMap"/>
+      <arg name="id" type="s" direction="in">
+        <annotation name="org.freedesktop.DBus.Description"
+                    value="Id of an activity the caller owns or holds the token of."/>
+      </arg>
+      <arg name="changes" type="a{sv}" direction="in">
+        <annotation name="org.freedesktop.DBus.Description"
+                    value="The keys to change, same types and limits as in Show."/>
+      </arg>
+    </method>
+
+    <!--
+      End: the activity is finished. Options:
+        status s        "success", "error", "cancelled" or "" (default):
+                        a check, a cross, a dash, or the content as it is
+        dismissAfter d  seconds to keep the final state on screen,
+                        overrides dismissAfterEnd; 0 removes it at once
+        final a{sv}     last display changes, same keys as Update
+        token s         the owner token, if the caller is not the owner
+      Ending an activity that has already ended succeeds and changes
+      nothing. Also ends a transient early. The owner receives
+      ActivityClosed(id, "ended") when it leaves the island.
+      Errors: InvalidArgument, UnknownActivity, NotOwner, PayloadTooLarge,
+      RateLimited.
+    -->
+    <method name="End">
+      <annotation name="org.freedesktop.DBus.Description"
+                  value="Finish an activity, optionally with a status and last content, and remove it now or after a delay."/>
+      <annotation name="org.qtproject.QtDBus.QtTypeName.In1" value="QVariantMap"/>
+      <arg name="id" type="s" direction="in">
+        <annotation name="org.freedesktop.DBus.Description"
+                    value="Id of an activity or transient the caller owns or holds the token of."/>
+      </arg>
+      <arg name="options" type="a{sv}" direction="in">
+        <annotation name="org.freedesktop.DBus.Description"
+                    value="Optional keys: status (s), dismissAfter (d, seconds), final (a{sv}), token (s)."/>
+      </arg>
+    </method>
+
+    <!--
+      Flash: a transient heads-up that shows in the main pill over the
+      ongoing activities and leaves by itself. Takes the activity keys plus:
+        duration d   seconds on screen, 0.5 to 10, default 2.5
+      The kind defaults to "hud". Ignored for transients: actions,
+      defaultAction, expanded, timeout, staleAfter, dismissAfterEnd, ttl,
+      bound, sticky, alert, token. The same mergeKey from the same owner
+      updates the shown or waiting transient in place and returns its id.
+      Otherwise a new transient of the same kind as the shown one replaces
+      it at once (ActivityClosed reason "replaced"), and one of another
+      kind waits for the current one to leave; after 10 s of waiting it is
+      dropped ("expired").
+      Errors: InvalidArgument, PayloadTooLarge, RateLimited, LimitReached,
+      Disabled.
+    -->
+    <method name="Flash">
+      <annotation name="org.freedesktop.DBus.Description"
+                  value="Show a short transient heads-up over the island; it disappears after its duration. Returns its id."/>
+      <annotation name="org.qtproject.QtDBus.QtTypeName.In0" value="QVariantMap"/>
+      <arg name="hud" type="a{sv}" direction="in">
+        <annotation name="org.freedesktop.DBus.Description"
+                    value="Activity keys plus duration (d, 0.5 to 10 seconds, default 2.5)."/>
+      </arg>
+      <arg name="id" type="s" direction="out">
+        <annotation name="org.freedesktop.DBus.Description"
+                    value="Id of the transient (new, or the one it merged into via mergeKey), usable with Update and End while it is waiting or shown."/>
+      </arg>
+    </method>
+
+    <!--
+      List: the caller's own activities only (created by this connection,
+      or registered to it through the token), each as the normalised
+      dictionary plus the read-only keys id, state, created, updated.
+      The token is never returned.
+      Errors: RateLimited.
+    -->
+    <method name="List">
+      <annotation name="org.freedesktop.DBus.Description"
+                  value="Return the caller's own activities as normalised dictionaries."/>
+      <annotation name="org.qtproject.QtDBus.QtTypeName.Out0" value="QList&lt;QVariantMap&gt;"/>
+      <arg name="activities" type="aa{sv}" direction="out">
+        <annotation name="org.freedesktop.DBus.Description"
+                    value="One dictionary per activity, with the keys id, state, created and updated added."/>
+      </arg>
+    </method>
+
+    <!--
+      GetState: what the island shows now (on the primary screen). Keys:
+        view s       idle|compact|minimal|expanded|hud|hidden
+        primary s    id of the primary ongoing activity, "" if none
+        secondary as ids shown as detached circles (0 to 2)
+        expanded b   a card is open (peek, pinned or alert)
+        pinned b     the card was opened by a click
+        paused b     the user has hidden the island for a while
+        count u      number of ongoing activities, including hidden ones
+      Activity ids are visible to all clients; content is not.
+    -->
+    <method name="GetState">
+      <annotation name="org.freedesktop.DBus.Description"
+                  value="Return the current view state of the island."/>
+      <annotation name="org.qtproject.QtDBus.QtTypeName.Out0" value="QVariantMap"/>
+      <arg name="state" type="a{sv}" direction="out">
+        <annotation name="org.freedesktop.DBus.Description"
+                    value="Keys: view (s), primary (s), secondary (as), expanded (b), pinned (b), paused (b), count (u)."/>
+      </arg>
+    </method>
+
+    <!--
+      GetCapabilities: what this host supports. Keys:
+        apiVersion u       revision of Eyot1, same as the Version property
+        maxPayloadBytes u  16384
+        maxActions u       3
+        kinds as           accepted activity kinds
+        contentTypes as    accepted content slot types
+        features as        optional features available now, a subset of
+                           "spectrum", "pipewire", "blur", "pulseaudio",
+                           "kconfig", "canberra", "panel",
+                           "panel-click-through" (ignore unknown names)
+      Clients detect features from these lists instead of comparing
+      versions. Also a cheap way to check that the island is running.
+    -->
+    <method name="GetCapabilities">
+      <annotation name="org.freedesktop.DBus.Description"
+                  value="Return the API revision, limits, accepted kinds and content types, and available features."/>
+      <annotation name="org.qtproject.QtDBus.QtTypeName.Out0" value="QVariantMap"/>
+      <arg name="caps" type="a{sv}" direction="out">
+        <annotation name="org.freedesktop.DBus.Description"
+                    value="Keys: apiVersion (u), maxPayloadBytes (u), maxActions (u), kinds (as), contentTypes (as), features (as)."/>
+      </arg>
+    </method>
+
+    <!--
+      ActionInvoked: the user pressed one of the activity's buttons, or
+      clicked its body while defaultAction is set. Sent as a targeted
+      (unicast) signal, never broadcast: to the connection that created the
+      activity and to connections that proved its token, while they are on
+      the bus.
+    -->
+    <signal name="ActionInvoked">
+      <annotation name="org.freedesktop.DBus.Description"
+                  value="The user invoked an action of the activity. Delivered only to the activity's owner and token holders."/>
+      <arg name="id" type="s">
+        <annotation name="org.freedesktop.DBus.Description"
+                    value="Activity id."/>
+      </arg>
+      <arg name="action" type="s">
+        <annotation name="org.freedesktop.DBus.Description"
+                    value="The action id: a button id, or the defaultAction value for a body click."/>
+      </arg>
+    </signal>
+
+    <!--
+      ActivityClosed: the activity or transient has left the island for
+      good. Sent once, targeted like ActionInvoked. Reasons:
+        ended         the owner called End (sent when it is removed)
+        dismissed     the user dismissed it
+        expired       timeout or ttl ran out, a host-managed timer finished,
+                      a transient's duration ended, or a transient waited
+                      too long
+        evicted       removed to make room (32 activities, 16 waiting)
+        disconnected  bound activity whose owner left the bus
+        replaced      an ended activity was shown again with the same id,
+                      or a newer transient of the same kind took its place
+        rejected      accepted, then refused (a transient sent while the
+                      island is paused, or the user turned off activities
+                      from API clients)
+      Clients must treat an unknown reason like "ended".
+    -->
+    <signal name="ActivityClosed">
+      <annotation name="org.freedesktop.DBus.Description"
+                  value="The activity left the island. Delivered only to the activity's owner and token holders."/>
+      <arg name="id" type="s">
+        <annotation name="org.freedesktop.DBus.Description"
+                    value="Activity id."/>
+      </arg>
+      <arg name="reason" type="s">
+        <annotation name="org.freedesktop.DBus.Description"
+                    value="One of ended, dismissed, expired, evicted, disconnected, replaced, rejected; treat unknown values as ended."/>
+      </arg>
+    </signal>
+
+    <!--
+      StateChanged: broadcast whenever a value of GetState changes; changes
+      within one event loop iteration are coalesced. Carries the full state,
+      not a delta. The properties below change at the same time and emit
+      org.freedesktop.DBus.Properties.PropertiesChanged.
+    -->
+    <signal name="StateChanged">
+      <annotation name="org.freedesktop.DBus.Description"
+                  value="The view state changed. Broadcast; carries the same dictionary as GetState."/>
+      <annotation name="org.qtproject.QtDBus.QtTypeName.Out0" value="QVariantMap"/>
+      <arg name="state" type="a{sv}">
+        <annotation name="org.freedesktop.DBus.Description"
+                    value="Full state, same keys as GetState."/>
+      </arg>
+    </signal>
+
+    <property name="Version" type="u" access="read">
+      <annotation name="org.freedesktop.DBus.Description"
+                  value="Revision of the Eyot1 interface implemented by this host, starting at 1."/>
+      <annotation name="org.freedesktop.DBus.Property.EmitsChangedSignal" value="const"/>
+    </property>
+
+    <property name="View" type="s" access="read">
+      <annotation name="org.freedesktop.DBus.Description"
+                  value="Current view: idle, compact, minimal, expanded, hud or hidden; treat unknown values as idle."/>
+      <annotation name="org.freedesktop.DBus.Property.EmitsChangedSignal" value="true"/>
+    </property>
+
+    <property name="PrimaryActivity" type="s" access="read">
+      <annotation name="org.freedesktop.DBus.Description"
+                  value="Id of the primary ongoing activity, or an empty string."/>
+      <annotation name="org.freedesktop.DBus.Property.EmitsChangedSignal" value="true"/>
+    </property>
+
+    <property name="ActivityCount" type="u" access="read">
+      <annotation name="org.freedesktop.DBus.Description"
+                  value="Number of ongoing activities held by the island, including those not visible."/>
+      <annotation name="org.freedesktop.DBus.Property.EmitsChangedSignal" value="true"/>
+    </property>
+
+    <property name="Paused" type="b" access="read">
+      <annotation name="org.freedesktop.DBus.Description"
+                  value="True while the user has hidden the island for a while; only critical activities show, calls still succeed."/>
+      <annotation name="org.freedesktop.DBus.Property.EmitsChangedSignal" value="true"/>
+    </property>
+  </interface>
+</node>
