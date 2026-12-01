@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: CC0-1.0
+# qmake / build outputs
+/build/
+Makefile
+Makefile.*
+.qmake.stash
+*.o
+*.moc
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+ui_*.h
+*_adaptor.cpp
+*_adaptor.h
+*_interface.cpp
+*_interface.h
+/src/eyot/eyot
+/src/eyotctl/eyotctl
+# Shader sources are compiled with Qt's shader tools and the .qsb files ARE committed.
+# Test and perf artefacts
+/tests/**/out/
+*.log
+# Editors
+*.user
+.vscode/
+.idea/
+*~
+# Python
+__pycache__/
