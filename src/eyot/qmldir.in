@@ -1,0 +1,3 @@
+module Eyot.Host
+typeinfo eyot-host.qmltypes
+depends QtQuick
