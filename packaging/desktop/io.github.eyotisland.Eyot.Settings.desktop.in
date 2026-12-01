@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# The settings window in the application menu (category Settings) and KRunner.
+[Desktop Entry]
+Type=Application
+Name=Eyot Settings
+GenericName=Island indicator settings
+Comment=Appearance, content, sources and behaviour of the Eyot island
+Exec=$$EYOT_HOST_EXEC --settings
+Icon=$$EYOT_APP_ID
+Categories=Settings;DesktopSettings;Qt;KDE;
+Keywords=island;indicator;notch;eyot;appearance;preset;
+StartupNotify=true
+StartupWMClass=$${EYOT_APP_ID}.Settings

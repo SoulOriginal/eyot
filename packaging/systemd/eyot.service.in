@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Optional systemd user unit (not installed by default). With it the
+# session bus activates the island through systemd, and systemd restarts it
+# if it crashes. Install with "install.sh --systemd" (or qmake
+# CONFIG+=eyot_systemd), which also enables it and leaves out the autostart
+# entry.
+[Unit]
+Description=Eyot island indicator
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=$$EYOT_DBUS_NAME
+ExecStart=$$EYOT_HOST_EXEC
+Restart=on-failure
+RestartSec=2
+Slice=app.slice
+
+[Install]
+WantedBy=graphical-session.target

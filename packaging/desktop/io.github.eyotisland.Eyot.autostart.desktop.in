@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Starts the island at login. Installed as
+# io.github.eyotisland.Eyot.desktop in the autostart directory.
+[Desktop Entry]
+Type=Application
+Name=Eyot
+Comment=Live island-style indicator at the top of the screen
+Exec=$$EYOT_HOST_EXEC
+Icon=$$EYOT_APP_ID
+OnlyShowIn=KDE;
+NoDisplay=true
+StartupNotify=false

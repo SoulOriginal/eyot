@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# D-Bus activation of the Eyot island: the session bus starts the
+# host on the first call to its name. Generated from packaging/dbus/*.in.
+[D-BUS Service]
+Name=$$EYOT_DBUS_NAME
+Exec=$$EYOT_HOST_EXEC
+$$EYOT_DBUS_SYSTEMD_LINE

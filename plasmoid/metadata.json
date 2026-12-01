@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "SoulOriginal"
+            }
+        ],
+        "Category": "Utilities",
+        "Description": "Keeps a place for the Eyot island in a panel: the island sits where this widget is",
+        "Description[ru]": "Место острова Eyot на панели: остров располагается там, где стоит этот виджет",
+        "Icon": "io.github.eyotisland.Eyot",
+        "Id": "io.github.eyotisland.panel",
+        "License": "GPL-3.0-or-later",
+        "Name": "Eyot Island",
+        "Name[ru]": "Остров Eyot",
+        "Version": "0.1.0",
+        "Website": "https://github.com/SoulOriginal/eyot"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
