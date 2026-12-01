@@ -1,0 +1,6 @@
+[
+    { "id": "jobs", "file": "JobsSource.qml" },
+    { "id": "privacy", "file": "PrivacySource.qml" },
+    { "id": "notifications", "file": "NotificationsSource.qml" },
+    { "id": "timer", "file": "TimerSource.qml" }
+]

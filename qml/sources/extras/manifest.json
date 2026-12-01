@@ -1,0 +1,6 @@
+[
+    { "id": "kdeconnect", "file": "KdeConnect.qml" },
+    { "id": "nightlight", "file": "NightLight.qml" },
+    { "id": "health", "file": "Health.qml" },
+    { "id": "vault", "file": "Vault.qml" }
+]

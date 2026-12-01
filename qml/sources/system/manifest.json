@@ -1,0 +1,6 @@
+[
+    { "id": "clock", "file": "ClockWatch.qml" },
+    { "id": "osd", "file": "OsdHuds.qml" },
+    { "id": "dnd", "file": "DoNotDisturb.qml" },
+    { "id": "battery", "file": "Battery.qml" }
+]

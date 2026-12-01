@@ -1,0 +1,6 @@
+[
+    { "id": "bluetooth", "file": "Bluetooth.qml" },
+    { "id": "audioOutput", "file": "AudioOutput.qml" },
+    { "id": "display", "file": "Display.qml" },
+    { "id": "drives", "file": "Drives.qml" }
+]
