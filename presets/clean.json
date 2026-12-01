@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "clean",
+  "name": "Clean",
+  "description": "A plain black capsule: the date dimmed on the left, the time at the exact centre, nothing else until something happens. Fits in a top panel in place of its clock.",
+  "extends": null,
+  "tokens": {
+    "shape": {
+      "height": 28,
+      "radius": "pill",
+      "topMargin": 6,
+      "attached": false,
+      "paddingX": 12,
+      "partGap": 10,
+      "contentInset": 5
+    },
+    "compact": {
+      "partMinWidth": 48,
+      "maxWidth": 400,
+      "center": "clock",
+      "centerGap": 0,
+      "widthStep": 8,
+      "showTitle": true,
+      "showSubtitle": false
+    },
+    "minimal": {
+      "size": 28,
+      "maxWidth": 36,
+      "gap": 6
+    },
+    "expanded": {
+      "width": 380,
+      "minHeight": 76,
+      "maxHeight": 152,
+      "radius": 22,
+      "paddingX": 16,
+      "paddingY": 14,
+      "screenMargin": 11
+    },
+    "hud": {
+      "width": 180,
+      "barHeight": 3
+    },
+    "ring": {
+      "width": 2
+    },
+    "idle": {
+      "mode": "threePart",
+      "pillWidth": 120,
+      "card": true
+    },
+    "color": {
+      "background": "#ff000000",
+      "foreground": "#ffffffff",
+      "foregroundDim": "#a6ffffff",
+      "accent": "#ffffffff",
+      "positive": "#ff30d158",
+      "negative": "#ffff453a",
+      "warning": "#ffffd60a",
+      "micDot": "#ffff9f0a",
+      "cameraDot": "#ff30d158",
+      "screenDot": "#ff0a84ff",
+      "blurFallback": "#ff000000"
+    },
+    "edge": {
+      "width": 0,
+      "color": "#00000000",
+      "gradient": "none",
+      "keyline": "none",
+      "highlightTop": "none"
+    },
+    "blur": {
+      "enabled": false
+    },
+    "shadow": {
+      "color": "none",
+      "blur": 0,
+      "offsetY": 0
+    },
+    "font": {
+      "family": "auto",
+      "titleSize": 12,
+      "titleWeight": 600,
+      "subtitleSize": 11,
+      "bodySize": 12,
+      "tabularDigits": true
+    },
+    "threePart": {
+      "left": "date",
+      "center": "time",
+      "right": "status",
+      "dateFormat": "ddd, d MMMM",
+      "timeFormat": "hh:mm",
+      "locale": "",
+      "dateSize": 12,
+      "dateOpacity": 0.75,
+      "timeSize": 12,
+      "timeWeight": 600,
+      "mirrorWidths": true,
+      "align": "shape",
+      "statusItems": [
+        "privacy",
+        "dnd",
+        "battery",
+        "layout"
+      ]
+    },
+    "media": {
+      "artRadius": 4,
+      "expandedArtSize": 52,
+      "eqBars": 3,
+      "eqBarWidth": 2,
+      "eqBarGap": 2,
+      "eqMaxHeight": 10
+    },
+    "motion": {
+      "springs": {
+        "smooth": {
+          "duration": 0.5,
+          "bounce": 0
+        },
+        "bouncy": {
+          "duration": 0.5,
+          "bounce": 0.3
+        },
+        "snappy": {
+          "duration": 0.3,
+          "bounce": 0.1
+        }
+      },
+      "grow": "bouncy",
+      "shrink": "smooth",
+      "content": "smooth",
+      "hudInOut": "smooth",
+      "hudValue": "snappy",
+      "hover": "snappy",
+      "split": "bouncy",
+      "contentBlur": 12,
+      "contentScale": 0.92,
+      "contentDelay": 0.08,
+      "contentOutTimeScale": 0.5,
+      "hoverGrow": 0.035,
+      "pressScale": 0.97,
+      "gooRadius": 16,
+      "neckMinDuration": 0.27,
+      "stretchMax": 0.25
+    }
+  }
+}

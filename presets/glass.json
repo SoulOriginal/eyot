@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "id": "glass",
+  "name": "Glass",
+  "description": "Translucent glass with background blur, a gradient edge, a soft shadow and a teal accent.",
+  "extends": null,
+  "tokens": {
+    "shape": {
+      "height": 36,
+      "radius": "pill",
+      "topMargin": 8,
+      "attached": false,
+      "paddingX": 14,
+      "partGap": 10,
+      "contentInset": 5
+    },
+    "compact": {
+      "partMinWidth": 52,
+      "maxWidth": 360,
+      "center": "none",
+      "centerGap": 0,
+      "widthStep": 8,
+      "showTitle": true,
+      "showSubtitle": true
+    },
+    "minimal": {
+      "size": 36,
+      "maxWidth": 44,
+      "gap": 6
+    },
+    "expanded": {
+      "width": 408,
+      "minHeight": 84,
+      "maxHeight": 160,
+      "radius": 30,
+      "paddingX": 20,
+      "paddingY": 18,
+      "screenMargin": 11
+    },
+    "hud": {
+      "width": 200,
+      "barHeight": 4
+    },
+    "ring": {
+      "width": 3
+    },
+    "idle": {
+      "mode": "clock",
+      "pillWidth": 120,
+      "card": true
+    },
+    "color": {
+      "background": "#a3181a1a",
+      "foreground": "#fff5f5f7",
+      "foregroundDim": "#ffaeaeb2",
+      "accent": "#ff94e2d5",
+      "positive": "#ff30d158",
+      "negative": "#ffff453a",
+      "warning": "#ffffd60a",
+      "micDot": "#ffff9f0a",
+      "cameraDot": "#ff30d158",
+      "screenDot": "#ff0a84ff",
+      "blurFallback": "#cc1a1c1c"
+    },
+    "edge": {
+      "width": 1,
+      "color": "#29ffffff",
+      "gradient": {
+        "angle": 155,
+        "stops": [
+          {
+            "position": 0,
+            "color": "#9effffff"
+          },
+          {
+            "position": 0.38,
+            "color": "#12ffffff"
+          },
+          {
+            "position": 0.62,
+            "color": "#08ffffff"
+          },
+          {
+            "position": 1,
+            "color": "#42ffffff"
+          }
+        ]
+      },
+      "keyline": "none",
+      "highlightTop": "#57ffffff"
+    },
+    "blur": {
+      "enabled": true
+    },
+    "shadow": {
+      "color": "#38000000",
+      "blur": 30,
+      "offsetY": 10
+    },
+    "font": {
+      "family": "auto",
+      "titleSize": 13,
+      "titleWeight": 600,
+      "subtitleSize": 12,
+      "bodySize": 13,
+      "tabularDigits": true
+    },
+    "threePart": {
+      "left": "date",
+      "center": "time",
+      "right": "status",
+      "dateFormat": "ddd, d MMMM",
+      "timeFormat": "hh:mm",
+      "locale": "",
+      "dateSize": 13,
+      "dateOpacity": 0.75,
+      "timeSize": 16,
+      "timeWeight": 600,
+      "mirrorWidths": true,
+      "align": "shape",
+      "statusItems": [
+        "privacy",
+        "dnd",
+        "battery",
+        "layout"
+      ]
+    },
+    "media": {
+      "artRadius": 8,
+      "expandedArtSize": 56,
+      "eqBars": 8,
+      "eqBarWidth": 3,
+      "eqBarGap": 2,
+      "eqMaxHeight": 18
+    },
+    "motion": {
+      "springs": {
+        "smooth": {
+          "duration": 0.5,
+          "bounce": 0
+        },
+        "bouncy": {
+          "duration": 0.5,
+          "bounce": 0.3
+        },
+        "snappy": {
+          "duration": 0.3,
+          "bounce": 0.1
+        }
+      },
+      "grow": "bouncy",
+      "shrink": "smooth",
+      "content": "smooth",
+      "hudInOut": "smooth",
+      "hudValue": "snappy",
+      "hover": "snappy",
+      "split": "bouncy",
+      "contentBlur": 12,
+      "contentScale": 0.92,
+      "contentDelay": 0.08,
+      "contentOutTimeScale": 0.5,
+      "hoverGrow": 0.035,
+      "pressScale": 0.97,
+      "gooRadius": 16,
+      "neckMinDuration": 0.27,
+      "stretchMax": 0.25
+    }
+  }
+}

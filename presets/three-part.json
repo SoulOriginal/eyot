@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "three-part",
+  "name": "Three parts",
+  "description": "Capsule with the date on the left, the time at the exact centre and a status cluster on the right. Colours, accent and font follow the Plasma colour scheme.",
+  "extends": null,
+  "tokens": {
+    "shape": {
+      "height": 34,
+      "radius": "pill",
+      "topMargin": 6,
+      "attached": false,
+      "paddingX": 16,
+      "partGap": 12,
+      "contentInset": 6
+    },
+    "compact": {
+      "partMinWidth": 52,
+      "maxWidth": 440,
+      "center": "clock",
+      "centerGap": 0,
+      "widthStep": 8,
+      "showTitle": true,
+      "showSubtitle": true
+    },
+    "minimal": {
+      "size": 34,
+      "maxWidth": 42,
+      "gap": 6
+    },
+    "expanded": {
+      "width": 408,
+      "minHeight": 84,
+      "maxHeight": 160,
+      "radius": 28,
+      "paddingX": 16,
+      "paddingY": 16,
+      "screenMargin": 11
+    },
+    "hud": {
+      "width": 200,
+      "barHeight": 4
+    },
+    "ring": {
+      "width": 3
+    },
+    "idle": {
+      "mode": "threePart",
+      "pillWidth": 120,
+      "card": true
+    },
+    "color": {
+      "background": "auto",
+      "foreground": "auto",
+      "foregroundDim": "auto",
+      "accent": "auto",
+      "positive": "auto",
+      "negative": "auto",
+      "warning": "auto",
+      "micDot": "#ffff9f0a",
+      "cameraDot": "#ff30d158",
+      "screenDot": "#ff0a84ff",
+      "blurFallback": "auto"
+    },
+    "edge": {
+      "width": 1,
+      "color": "auto",
+      "gradient": "none",
+      "keyline": "none",
+      "highlightTop": "#0fffffff"
+    },
+    "blur": {
+      "enabled": false
+    },
+    "shadow": {
+      "color": "none",
+      "blur": 0,
+      "offsetY": 0
+    },
+    "font": {
+      "family": "auto",
+      "titleSize": 13,
+      "titleWeight": 600,
+      "subtitleSize": 12,
+      "bodySize": 13,
+      "tabularDigits": true
+    },
+    "threePart": {
+      "left": "date",
+      "center": "time",
+      "right": "status",
+      "dateFormat": "ddd, d MMMM",
+      "timeFormat": "hh:mm",
+      "locale": "",
+      "dateSize": 13,
+      "dateOpacity": 0.75,
+      "timeSize": 16,
+      "timeWeight": 600,
+      "mirrorWidths": true,
+      "align": "shape",
+      "statusItems": [
+        "privacy",
+        "dnd",
+        "battery",
+        "layout"
+      ]
+    },
+    "media": {
+      "artRadius": 6,
+      "expandedArtSize": 56,
+      "eqBars": 4,
+      "eqBarWidth": 3,
+      "eqBarGap": 2,
+      "eqMaxHeight": 12
+    },
+    "motion": {
+      "springs": {
+        "smooth": {
+          "duration": 0.5,
+          "bounce": 0
+        },
+        "bouncy": {
+          "duration": 0.5,
+          "bounce": 0.3
+        },
+        "snappy": {
+          "duration": 0.3,
+          "bounce": 0.1
+        }
+      },
+      "grow": "bouncy",
+      "shrink": "smooth",
+      "content": "smooth",
+      "hudInOut": "smooth",
+      "hudValue": "snappy",
+      "hover": "snappy",
+      "split": "bouncy",
+      "contentBlur": 12,
+      "contentScale": 0.92,
+      "contentDelay": 0.08,
+      "contentOutTimeScale": 0.5,
+      "hoverGrow": 0.035,
+      "pressScale": 0.97,
+      "gooRadius": 16,
+      "neckMinDuration": 0.27,
+      "stretchMax": 0.25
+    }
+  }
+}
