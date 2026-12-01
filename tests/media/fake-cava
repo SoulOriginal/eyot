@@ -1,0 +1,20 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Stand-in for the spectrum analyser in tests: reads raw_target and bars from
+# the configuration given with -p and writes 8-bit frames to the FIFO.
+[ "$1" = "-p" ] || exit 2
+target=$(sed -n 's/^raw_target = //p' "$2")
+bars=$(sed -n 's/^bars = //p' "$2")
+[ -p "$target" ] || exit 3
+echo "$*" > "${EYOT_FAKE_CAVA_LOG:-/dev/null}"
+exec 3>"$target"
+i=0
+while [ $i -lt 2000 ]; do
+    n=0
+    while [ $n -lt "$bars" ]; do
+        printf '\100' >&3
+        n=$((n + 1))
+    done
+    i=$((i + 1))
+    sleep 0.05
+done

@@ -1,0 +1,7 @@
+[
+    { "id": "echo", "file": "Echo.qml" },
+    { "id": "Bad id", "file": "Echo.qml" },
+    { "id": "escape", "file": "../media/Other.qml" },
+    { "id": "other", "file": "Echo.qml" },
+    { "id": "liar", "file": "Echo.qml" }
+]
